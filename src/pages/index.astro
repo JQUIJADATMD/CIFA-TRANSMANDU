@@ -7,12 +7,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const title = "CIFA Transmandu | Escuela de aviación";
 const description =
-	"Da el primer paso hacia tu futuro en la aviación. Conoce CIFA Transmandu y descubre opciones de formación aeronáutica.";
+	"CIFA Transmandu, Centro de Instrucción Aeronáutica CCIA N°79. ¡Formación Aeronáutica a tu Alcance! Explora opciones de formación aeronáutica.";
 ---
 
 <BaseLayout title={title} description={description}>
 	<header class="site-header">
-		<a class="brand" href="#inicio" aria-label="CIFA Transmandu, inicio">
+		<a class="brand" href="#inicio" aria-label="CIFA Transmandu, Centro de Instrucción Aeronáutica CCIA número 79, inicio">
 			<Image
 				src={logoImage}
 				alt="CIFA Transmandu"
@@ -22,6 +22,10 @@ const description =
 				loading="eager"
 				class="brand-logo"
 			/>
+			<span class="brand-copy">
+				<span class="brand-institution">Centro de Instrucción Aeronáutica</span>
+				<span class="brand-name">CIFA TRANSMANDU · CCIA N°79</span>
+			</span>
 		</a>
 		<nav aria-label="Navegación principal">
 			<a href="#formacion">Formación</a>
@@ -52,6 +56,7 @@ const description =
 			<div class="hero-copy">
 				<p class="eyebrow"><span class="eyebrow-dot"></span> TU PRÓXIMO HORIZONTE</p>
 				<h1 id="hero-title">El cielo no es el límite.<br /><em>Es el comienzo.</em></h1>
+				<p class="hero-tagline">¡Formación Aeronáutica a tu Alcance!</p>
 				<p class="hero-description">
 					Una vocación extraordinaria merece una formación a la altura. Empieza a descubrir tu camino en la aviación.
 				</p>
@@ -320,9 +325,33 @@ const description =
 	.brand {
 		display: inline-flex;
 		align-items: center;
+		gap: 13px;
 		padding: 0;
 		color: var(--navy);
 		text-decoration: none;
+	}
+
+	.site-header .brand-logo {
+		width: 112px;
+	}
+
+	.brand-copy {
+		display: grid;
+		gap: 4px;
+	}
+
+	.brand-institution {
+		color: var(--muted);
+		font-size: 9px;
+		font-weight: 650;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+	}
+
+	.brand-name {
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: 0.045em;
 	}
 
 	.site-header nav a {
@@ -462,6 +491,14 @@ const description =
 
 	.hero h1 em {
 		color: var(--lime);
+	}
+
+	.hero-tagline {
+		margin: -7px 0 13px;
+		color: var(--lime);
+		font-size: clamp(14px, 1.4vw, 17px);
+		font-weight: 700;
+		letter-spacing: -0.015em;
 	}
 
 	h1 em,
@@ -1165,6 +1202,22 @@ const description =
 			row-gap: 14px;
 		}
 
+		.site-header .brand-logo {
+			width: 94px;
+		}
+
+		.brand {
+			gap: 9px;
+		}
+
+		.brand-institution {
+			font-size: 8px;
+		}
+
+		.brand-name {
+			font-size: 10px;
+		}
+
 		.hero {
 			min-height: min(730px, calc(100svh - 96px));
 			padding-right: 6vw;
@@ -1192,12 +1245,31 @@ const description =
 
 	@media (max-width: 680px) {
 		.site-header {
-			height: 74px;
-			padding: 0 22px;
+			height: 86px;
+			padding: 0 18px;
 		}
 
-		.brand-logo {
-			width: 106px;
+		.site-header .brand-logo {
+			width: 62px;
+		}
+
+		.site-header .brand {
+			gap: 7px;
+		}
+
+		.brand-copy {
+			max-width: 132px;
+			gap: 3px;
+		}
+
+		.brand-institution {
+			font-size: 7px;
+			letter-spacing: 0.04em;
+		}
+
+		.brand-name {
+			font-size: 8px;
+			letter-spacing: 0.015em;
 		}
 
 		.site-header nav {
