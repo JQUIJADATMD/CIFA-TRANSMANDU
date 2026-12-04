@@ -5,17 +5,17 @@ import logoImage from "../assets/Logo CIFA.png";
 import skyImage from "../assets/Sky1.jpg";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title = "CIFA Transmandu, C.A. | Centro de Instrucción Aeronáutica";
+const title = "CIFA Transmandu C.A. | Centro de Instrucción Aeronáutica";
 const description =
-	"CIFA Transmandu, C.A. - Centro de Instrucción Aeronáutica CCIA N°79. ¡Formación Aeronáutica a tu Alcance! Explora opciones de formación aeronáutica.";
+	"CIFA Transmandu C.A. - Centro de Instrucción Aeronáutica CCIA N°79. ¡Formación Aeronáutica a tu Alcance! Explora opciones de formación aeronáutica.";
 ---
 
 <BaseLayout title={title} description={description}>
 	<header class="site-header">
-		<a class="brand" href="#inicio" aria-label="CIFA Transmandu, Centro de Instrucción Aeronáutica CCIA número 79, inicio">
+		<a class="brand" href="#inicio" aria-label="CIFA Transmandu C.A., Centro de Instrucción Aeronáutica CCIA número 79, inicio">
 			<Image
 				src={logoImage}
-				alt="CIFA Transmandu"
+				alt="CIFA Transmandu C.A."
 				width={240}
 				format="webp"
 				quality={90}
@@ -24,7 +24,7 @@ const description =
 			/>
 			<span class="brand-copy">
 				<span class="brand-institution">Centro de Instrucción Aeronáutica</span>
-				<span class="brand-name">CIFA TRANSMANDU · CCIA N°79</span>
+				<span class="brand-name">CIFA TRANSMANDU C.A. · CCIA N°79</span>
 			</span>
 		</a>
 		<nav aria-label="Navegación principal">
@@ -86,7 +86,6 @@ const description =
 					<circle cx="44" cy="331" r="5" />
 					<circle cx="542" cy="128" r="5" />
 				</svg>
-				<div class="art-caption"><span>01 / 03</span> UNA NUEVA PERSPECTIVA</div>
 			</div>
 			<a class="scroll-cue" href="#formacion" aria-label="Desplazarse para descubrir más">
 				<span></span> DESPLÁZATE
@@ -102,7 +101,7 @@ const description =
 						El mundo de la aviación se construye con curiosidad, preparación y pasión por llegar más lejos.
 					</p>
 					<p>
-						En CIFA Transmandu puedes empezar a explorar las posibilidades de una carrera en el aire. Conoce las opciones de formación y encuentra el próximo paso que conecta contigo.
+						En CIFA Transmandu C.A. puedes empezar a explorar las posibilidades de una carrera en el aire. Conoce las opciones de formación y encuentra el próximo paso que conecta contigo.
 					</p>
 					<a class="underlined-link" href="#contacto">
 						Hablemos de tu futuro
@@ -245,10 +244,10 @@ const description =
 	</main>
 
 	<footer class="site-footer">
-		<a class="brand footer-brand" href="#inicio" aria-label="CIFA Transmandu, volver al inicio">
+		<a class="brand footer-brand" href="#inicio" aria-label="CIFA Transmandu C.A., volver al inicio">
 			<Image
 				src={logoImage}
-				alt="CIFA Transmandu"
+				alt="CIFA Transmandu C.A."
 				width={240}
 				format="webp"
 				quality={90}
@@ -279,7 +278,7 @@ const description =
 				<span>WhatsApp</span>
 			</a>
 		</nav>
-		<span class="copyright">© {new Date().getFullYear()} CIFA Transmandu</span>
+		<span class="copyright">© {new Date().getFullYear()} CIFA Transmandu C.A. · RIF: J-50466058-2</span>
 	</footer>
 </BaseLayout>
 
@@ -685,26 +684,6 @@ const description =
 			opacity: 0.68;
 			transform: scale(1.5);
 		}
-	}
-
-	.art-caption {
-		position: absolute;
-		z-index: 3;
-		color: rgba(248, 248, 248, 0.85);
-		font-size: 8px;
-		font-weight: 700;
-		letter-spacing: 0.14em;
-	}
-
-	.art-caption {
-		right: 9%;
-		bottom: 14%;
-		color: var(--white);
-	}
-
-	.art-caption span {
-		margin-right: 11px;
-		color: var(--lime);
 	}
 
 	.coordinate-bottom {

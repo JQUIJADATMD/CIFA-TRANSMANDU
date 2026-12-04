@@ -12,8 +12,8 @@ const faviconURL = logoImage.src.replace(/ /g, "%20");
 const organizationSchema = {
 	"@context": "https://schema.org",
 	"@type": "EducationalOrganization",
-	name: "CIFA Transmandu",
-	description: "Centro de Instrucción Aeronáutica CIFA Transmandu, CCIA N°79. Formación aeronáutica a tu alcance.",
+	name: "CIFA Transmandu C.A.",
+	description: "Centro de Instrucción Aeronáutica CIFA Transmandu C.A., CCIA N°79. Formación aeronáutica a tu alcance.",
 	...(Astro.site ? { url: Astro.site.toString() } : {}),
 };
 ---
@@ -28,7 +28,7 @@ const organizationSchema = {
 		<meta name="theme-color" content="#f8f8f8" />
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="es_ES" />
-		<meta property="og:site_name" content="CIFA Transmandu" />
+		<meta property="og:site_name" content="CIFA Transmandu C.A." />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		{canonicalURL && <link rel="canonical" href={canonicalURL} />}

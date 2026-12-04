@@ -1,4 +1,4 @@
-# CIFA Transmandu
+# CIFA Transmandu C.A.
 
 Landing page en español para un centro de instrucción aeronáutica, construido con Astro y TypeScript. El sitio prioriza HTML estático, carga ligera, accesibilidad y SEO; GSAP anima la ruta de vuelo al desplazarse por la página.
 
