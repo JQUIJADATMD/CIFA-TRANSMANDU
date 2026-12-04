@@ -7,7 +7,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const title = "CIFA Transmandu C.A. | Centro de Instrucción Aeronáutica";
 const description =
-	"CIFA Transmandu C.A. - Centro de Instrucción Aeronáutica CCIA N°79. ¡Formación Aeronáutica a tu Alcance! Explora opciones de formación aeronáutica.";
+	"CIFA Transmandu C.A., Centro de Instrucción Aeronáutica CCIA N°79. Explora opciones de formación aeronáutica e inicia tu camino en la aviación.";
 ---
 
 <BaseLayout title={title} description={description}>
@@ -218,6 +218,13 @@ const description =
 							<path d="M4 12 12 4M5 4h7v7" />
 						</svg>
 					</a>
+					<p class="contact-location">
+						<svg aria-hidden="true" focusable="false" viewBox="0 0 20 20">
+							<path d="M16 8.3c0 4.3-6 9.2-6 9.2S4 12.6 4 8.3a6 6 0 1 1 12 0Z" />
+							<circle cx="10" cy="8" r="2" />
+						</svg>
+						<span><strong>Ubicación</strong>Unare, Puerto Ordaz, Venezuela</span>
+					</p>
 					<div class="contact-social-block">
 						<p>También puedes encontrarnos en</p>
 						<nav class="contact-socials" aria-label="Redes sociales">
@@ -1128,6 +1135,38 @@ const description =
 		font-size: 16px;
 		font-weight: 800;
 		letter-spacing: 0.015em;
+	}
+
+	.contact-location {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin: 0;
+		color: rgba(248, 248, 248, 0.9);
+		font-size: 12px;
+		line-height: 1.5;
+	}
+
+	.contact-location > svg {
+		display: block;
+		width: 20px;
+		height: 20px;
+		flex: 0 0 auto;
+		fill: none;
+		stroke: var(--lime);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.5;
+	}
+
+	.contact-location span {
+		display: grid;
+		gap: 2px;
+	}
+
+	.contact-location strong {
+		font-size: 10px;
+		font-weight: 700;
 	}
 
 	.contact-social-block > p {

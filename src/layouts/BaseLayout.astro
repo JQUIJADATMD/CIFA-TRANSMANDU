@@ -1,5 +1,7 @@
 ---
+import { getImage } from "astro:assets";
 import logoImage from "../assets/Logo CIFA.png";
+import skyImage from "../assets/Sky1.jpg";
 
 interface Props {
 	title: string;
@@ -9,11 +11,28 @@ interface Props {
 const { title, description } = Astro.props;
 const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const faviconURL = logoImage.src.replace(/ /g, "%20");
+const socialImage = await getImage({ src: skyImage, width: 1200, format: "webp", quality: 82 });
+const socialImageURL = Astro.site ? new URL(socialImage.src, Astro.site).href : undefined;
 const organizationSchema = {
 	"@context": "https://schema.org",
 	"@type": "EducationalOrganization",
 	name: "CIFA Transmandu C.A.",
 	description: "Centro de Instrucción Aeronáutica CIFA Transmandu C.A., CCIA N°79. Formación aeronáutica a tu alcance.",
+	identifier: {
+		"@type": "PropertyValue",
+		propertyID: "RIF",
+		value: "J-50466058-2",
+	},
+	telephone: "+584249280881",
+	address: {
+		"@type": "PostalAddress",
+		addressLocality: "Unare, Puerto Ordaz",
+		addressCountry: "VE",
+	},
+	sameAs: [
+		"https://www.instagram.com/cifa.transmandu/",
+		"https://www.facebook.com/people/Cifa-Transmandu/61594695268879/",
+	],
 	...(Astro.site ? { url: Astro.site.toString() } : {}),
 };
 ---
@@ -27,10 +46,17 @@ const organizationSchema = {
 		<meta name="description" content={description} />
 		<meta name="theme-color" content="#f8f8f8" />
 		<meta property="og:type" content="website" />
-		<meta property="og:locale" content="es_ES" />
+		<meta property="og:locale" content="es_VE" />
 		<meta property="og:site_name" content="CIFA Transmandu C.A." />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		{socialImageURL && <meta property="og:image" content={socialImageURL} />}
+		{socialImageURL && <meta property="og:image:alt" content="Cielo abierto, horizonte para la formación aeronáutica." />}
+		{socialImageURL && <meta name="twitter:image" content={socialImageURL} />}
+		{socialImageURL && <meta name="twitter:image:alt" content="Cielo abierto, horizonte para la formación aeronáutica." />}
 		{canonicalURL && <link rel="canonical" href={canonicalURL} />}
 		{canonicalURL && <meta property="og:url" content={canonicalURL} />}
 		<link rel="icon" type="image/png" href={faviconURL} />
