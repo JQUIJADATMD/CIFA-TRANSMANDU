@@ -323,7 +323,60 @@ const description =
 
 	gsap.registerPlugin(MotionPathPlugin, ScrollTrigger);
 
-	if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+	const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const header = document.querySelector<HTMLElement>(".site-header");
+
+	if (header) {
+		let lastDirectionY = window.scrollY;
+		let scrollUpdatePending = false;
+
+		window.addEventListener(
+			"scroll",
+			() => {
+				if (scrollUpdatePending) return;
+				scrollUpdatePending = true;
+
+				window.requestAnimationFrame(() => {
+					const currentY = window.scrollY;
+					const directionDelta = currentY - lastDirectionY;
+
+					if (currentY <= header.offsetHeight) {
+						header.classList.remove("is-hidden");
+						lastDirectionY = currentY;
+					} else if (Math.abs(directionDelta) >= 8) {
+						header.classList.toggle("is-hidden", directionDelta > 0);
+						lastDirectionY = currentY;
+					}
+
+					scrollUpdatePending = false;
+				});
+			},
+			{ passive: true },
+		);
+	}
+
+	document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+		link.addEventListener("click", (event) => {
+			if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+				return;
+			}
+
+			const targetId = link.getAttribute("href")?.slice(1);
+			const target = targetId ? document.getElementById(targetId) : null;
+			if (!target) return;
+
+			event.preventDefault();
+			if (window.location.hash) {
+				window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
+			}
+			target.scrollIntoView({
+				behavior: prefersReducedMotion ? "auto" : "smooth",
+				block: "start",
+			});
+		});
+	});
+
+	if (!prefersReducedMotion) {
 		gsap.utils.toArray<HTMLElement>(".reveal").forEach((element) => {
 			gsap.fromTo(
 				element,
@@ -404,7 +457,7 @@ const description =
 
 <style>
 	.site-header {
-		position: relative;
+		position: sticky;
 		z-index: 5;
 		top: 0;
 		left: 0;
@@ -416,6 +469,11 @@ const description =
 		padding: 0 clamp(24px, 6.8vw, 104px);
 		border-bottom: 1px solid var(--line);
 		background: var(--paper);
+		transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.site-header.is-hidden:not(:focus-within) {
+		transform: translateY(-100%);
 	}
 
 	.brand {
