@@ -1,0 +1,108 @@
+---
+import logoImage from "../assets/Logo CIFA.png";
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const faviconURL = logoImage.src.replace(/ /g, "%20");
+const organizationSchema = {
+	"@context": "https://schema.org",
+	"@type": "EducationalOrganization",
+	name: "CIFA Transmandu",
+	description: "Escuela de aviación y formación aeronáutica.",
+	...(Astro.site ? { url: Astro.site.toString() } : {}),
+};
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#f8f8f8" />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_ES" />
+		<meta property="og:site_name" content="CIFA Transmandu" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		{canonicalURL && <link rel="canonical" href={canonicalURL} />}
+		{canonicalURL && <meta property="og:url" content={canonicalURL} />}
+		<link rel="icon" type="image/png" href={faviconURL} />
+		<title>{title}</title>
+		<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		font-family:
+			Inter, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+		color: #0c3287;
+		background: #f8f8f8;
+		font-synthesis: none;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		font-optical-sizing: auto;
+		scroll-behavior: smooth;
+		--ink: #0c3287;
+		--muted: rgba(12, 50, 135, 0.74);
+		--paper: #f8f8f8;
+		--white: #f8f8f8;
+		--navy: #0c3287;
+		--blue: #0e57b3;
+		--sky: #5095da;
+		--lime: #f5d515;
+		--line: rgba(12, 50, 135, 0.18);
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	html {
+		min-width: 320px;
+		scroll-padding-top: 6rem;
+	}
+
+	body {
+		margin: 0;
+		min-width: 320px;
+	}
+
+	a {
+		color: inherit;
+	}
+
+	button,
+	input,
+	textarea,
+	select {
+		font: inherit;
+	}
+
+	::selection {
+		color: var(--navy);
+		background: var(--lime);
+	}
+
+	:focus-visible {
+		outline: 3px solid #f5d515;
+		outline-offset: 4px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:root {
+			scroll-behavior: auto;
+		}
+	}
+</style>
