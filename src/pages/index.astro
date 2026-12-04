@@ -238,7 +238,6 @@ const description =
 						</nav>
 					</div>
 				</div>
-				<div class="contact-index" aria-hidden="true">CIFA<br />2026</div>
 			</div>
 		</section>
 	</main>
@@ -1200,18 +1199,6 @@ const description =
 		stroke-dasharray: 2 7;
 	}
 
-	.contact-index {
-		position: absolute;
-		right: 20px;
-		bottom: 18px;
-		color: rgba(248, 248, 248, 0.65);
-		font-size: 8px;
-		font-weight: 700;
-		letter-spacing: 0.12em;
-		line-height: 1.8;
-		text-align: right;
-	}
-
 	.site-footer {
 		display: flex;
 		min-height: 104px;
@@ -1526,8 +1513,10 @@ const description =
 
 		.site-footer {
 			min-height: 125px;
-			flex-wrap: wrap;
-			row-gap: 14px;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 14px;
 			padding: 20px 23px;
 		}
 
@@ -1535,8 +1524,15 @@ const description =
 			display: none;
 		}
 
+		.social-links {
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
 		.copyright {
 			font-size: 9px;
+			line-height: 1.6;
+			text-align: center;
 		}
 	}
 
