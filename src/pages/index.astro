@@ -29,6 +29,7 @@ const description =
 		</a>
 		<nav aria-label="Navegación principal">
 			<a href="#formacion">Formación</a>
+			<a href="#mision-vision">Misión y visión</a>
 			<a href="#recorrido">Tu recorrido</a>
 			<a class="nav-cta" href="#contacto">
 				Hablemos
@@ -141,6 +142,28 @@ const description =
 					<h3>Tu próxima etapa</h3>
 					<p>Cada gran viaje comienza con una primera conversación.</p>
 				</article>
+			</div>
+		</section>
+
+		<section class="mission-vision" id="mision-vision" aria-labelledby="mission-vision-title">
+			<div class="section-wrap">
+				<p class="section-kicker reveal">NUESTRA IDENTIDAD</p>
+				<h2 class="mission-vision-heading" id="mission-vision-title">Misión y visión</h2>
+				<div class="mission-vision-route" aria-hidden="true"><span></span></div>
+				<div class="mission-vision-grid">
+					<article class="mission-vision-card" aria-labelledby="mission-title">
+						<h3 id="mission-title">Misión</h3>
+						<p>
+							Garantizar programas académicos y servicios educativos de alta calidad y mejora continua, formando profesionales íntegros y competentes que impulsen el desarrollo sostenible de la aviación civil en la región Guayana y el país, bajo los más estrictos estándares de la industria y un firme compromiso en la responsabilidad social.
+						</p>
+					</article>
+					<article class="mission-vision-card" aria-labelledby="vision-title">
+						<h3 id="vision-title">Visión</h3>
+						<p>
+							Ser el Centro de Instrucción Aeronáutico líder en la Región Guayana, con proyección de impacto nacional e internacional, reconocido como referente en excelencia académica, innovación y el éxito formativo de nuestros estudiantes.
+						</p>
+					</article>
+				</div>
 			</div>
 		</section>
 
@@ -318,6 +341,41 @@ const description =
 				},
 			);
 		});
+
+		gsap.fromTo(
+			".mission-vision-heading",
+			{ autoAlpha: 0, y: 20, scale: 0.88 },
+			{
+				autoAlpha: 1,
+				y: 0,
+				scale: 1,
+				duration: 0.8,
+				ease: "power3.out",
+				scrollTrigger: {
+					trigger: "#mision-vision",
+					start: "top 82%",
+					once: true,
+				},
+			},
+		);
+
+		gsap.fromTo(
+			".mission-vision-card",
+			{ autoAlpha: 0, y: 34, scale: 0.9 },
+			{
+				autoAlpha: 1,
+				y: 0,
+				scale: 1,
+				duration: 0.9,
+				stagger: 0.22,
+				ease: "power3.out",
+				scrollTrigger: {
+					trigger: ".mission-vision-grid",
+					start: "top 82%",
+					once: true,
+				},
+			},
+		);
 
 		gsap.to("#flight-plane", {
 			motionPath: {
@@ -742,7 +800,7 @@ const description =
 
 	.intro {
 		padding-top: 137px;
-		padding-bottom: 136px;
+		padding-bottom: 88px;
 	}
 
 	.section-kicker span {
@@ -811,6 +869,83 @@ const description =
 		transform: translateY(-5px);
 		border-color: var(--sky);
 		background: var(--white);
+	}
+
+	.mission-vision {
+		padding: 76px 0 104px;
+		background: #eef2f8;
+	}
+
+	.mission-vision-heading {
+		margin: 26px 0 34px;
+		font-size: clamp(38px, 4.5vw, 58px);
+		line-height: 1.08;
+		transform-origin: left center;
+	}
+
+	.mission-vision-route {
+		position: relative;
+		width: 117px;
+		height: 1px;
+		margin: -15px 0 34px;
+		background: var(--line);
+		--route-distance: 110px;
+	}
+
+	.mission-vision-route span {
+		position: absolute;
+		top: 50%;
+		left: 0;
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--lime);
+		box-shadow: 0 0 0 3px rgba(245, 213, 21, 0.18);
+		transform: translate(0, -50%);
+		animation: mission-marker-flight 4.2s ease-in-out infinite;
+	}
+
+	@keyframes mission-marker-flight {
+		0%,
+		100% {
+			opacity: 0.62;
+			transform: translate(0, -50%);
+		}
+
+		50% {
+			opacity: 1;
+			transform: translate(var(--route-distance), -50%);
+		}
+	}
+
+	.mission-vision-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 22px;
+	}
+
+	.mission-vision-card {
+		padding: clamp(27px, 4vw, 42px);
+		border-top: 3px solid var(--lime);
+		background: var(--paper);
+		transition: border-color 240ms ease, box-shadow 240ms ease;
+	}
+
+	.mission-vision-card:hover {
+		border-top-color: var(--sky);
+		box-shadow: 0 16px 36px rgba(12, 50, 135, 0.09);
+	}
+
+	.mission-vision-card h3 {
+		margin-bottom: 18px;
+		font-size: 24px;
+	}
+
+	.mission-vision-card p {
+		margin-bottom: 0;
+		color: var(--muted);
+		font-size: 14px;
+		line-height: 1.85;
 	}
 
 	.value-number {
@@ -1464,7 +1599,7 @@ const description =
 
 		.intro {
 			padding-top: 87px;
-			padding-bottom: 88px;
+			padding-bottom: 64px;
 		}
 
 		.intro-grid {
@@ -1486,6 +1621,24 @@ const description =
 			grid-template-columns: 1fr;
 			gap: 12px;
 			margin-top: 42px;
+		}
+
+		.mission-vision {
+			padding: 50px 0 72px;
+		}
+
+		.mission-vision-grid {
+			grid-template-columns: 1fr;
+			gap: 14px;
+		}
+
+		.mission-vision-heading {
+			margin-bottom: 26px;
+		}
+
+		.mission-vision-route {
+			width: 97px;
+			--route-distance: 90px;
 		}
 
 		.value-card {
@@ -1593,6 +1746,10 @@ const description =
 			transition-duration: 0.01ms !important;
 			animation-duration: 0.01ms !important;
 			animation-iteration-count: 1 !important;
+		}
+
+		.mission-vision-route span {
+			animation: none;
 		}
 	}
 </style>
