@@ -200,16 +200,45 @@ const description =
 					<div class="section-kicker"><span>03</span> TU HISTORIA PUEDE EMPEZAR HOY</div>
 					<h2 id="contact-title">¿Listo para<br /><em>mirar más alto?</em></h2>
 					<p>Cuéntanos qué te mueve. Estamos aquí para ayudarte a explorar tu futuro en la aviación.</p>
-					{import.meta.env.PUBLIC_CONTACT_EMAIL ? (
-						<a class="button button-light" href={`mailto:${import.meta.env.PUBLIC_CONTACT_EMAIL}`}>
-							Solicita información
-							<svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16">
-								<path d="M4 12 12 4M5 4h7v7" />
-							</svg>
-						</a>
-					) : (
-						<p class="contact-note">Configura el correo oficial de admisiones para activar el contacto.</p>
-					)}
+				</div>
+				<div class="contact-options">
+					<a
+						class="contact-whatsapp"
+						href="https://api.whatsapp.com/send/?phone=584249280881&amp;text&amp;type=phone_number&amp;app_absent=0"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<svg class="contact-whatsapp-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+							<path d="M20 11.7a8 8 0 0 1-11.7 7.1L4 20l1.3-4.1A8 8 0 1 1 20 11.7Z" />
+							<path d="M8.4 8.3c.3-.4.7-.5 1.1-.3l1.1.6c.4.2.5.7.4 1.1l-.4.8c.5.9 1.2 1.6 2.1 2.1l.8-.4c.4-.2.9 0 1.1.4l.6 1.1c.2.4.1.8-.3 1.1-.4.3-.9.4-1.4.3a7.1 7.1 0 0 1-5.7-5.7c-.1-.5 0-1 .3-1.4Z" />
+						</svg>
+						<span class="contact-whatsapp-copy">
+							<span>Escríbenos por WhatsApp</span>
+							<strong>+58 424 928 0881</strong>
+						</span>
+						<svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+							<path d="M4 12 12 4M5 4h7v7" />
+						</svg>
+					</a>
+					<div class="contact-social-block">
+						<p>También puedes encontrarnos en</p>
+						<nav class="contact-socials" aria-label="Redes sociales">
+							<a href="https://www.instagram.com/cifa.transmandu/" target="_blank" rel="noopener noreferrer">
+								<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+									<rect x="2.25" y="2.25" width="11.5" height="11.5" rx="3.25" />
+									<circle cx="8" cy="8" r="2.6" />
+									<circle class="social-icon-dot" cx="11.7" cy="4.4" r="0.7" />
+								</svg>
+								Instagram
+							</a>
+							<a href="https://www.facebook.com/people/Cifa-Transmandu/61594695268879/" target="_blank" rel="noopener noreferrer">
+								<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+									<path d="M9.4 14V8.8h1.8l.3-2.1H9.4V5.4c0-.6.2-1 1-1h1.2V2.5c-.2 0-.8-.1-1.5-.1-1.8 0-3 1.1-3 3.1v1.2H5.2v2.1h1.9V14h2.3Z" />
+								</svg>
+								Facebook
+							</a>
+						</nav>
+					</div>
 				</div>
 				<div class="contact-index" aria-hidden="true">CIFA<br />2026</div>
 			</div>
@@ -1021,9 +1050,11 @@ const description =
 
 	.contact-panel {
 		position: relative;
-		display: flex;
+		display: grid;
 		min-height: 410px;
 		align-items: center;
+		grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+		gap: clamp(32px, 6vw, 82px);
 		overflow: hidden;
 		padding: 72px clamp(30px, 8vw, 110px);
 		color: var(--white);
@@ -1043,6 +1074,13 @@ const description =
 		position: relative;
 		z-index: 1;
 		max-width: 570px;
+	}
+
+	.contact-options {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		gap: 25px;
 	}
 
 	.contact .section-kicker {
@@ -1070,19 +1108,99 @@ const description =
 		line-height: 1.8;
 	}
 
-	.button-light {
+	.contact-whatsapp {
+		display: flex;
+		min-height: 86px;
+		align-items: center;
+		gap: 14px;
+		padding: 17px 19px;
+		border: 1px solid rgba(248, 248, 248, 0.6);
+		border-radius: 6px;
 		color: var(--navy);
 		background: var(--lime);
+		text-decoration: none;
+		transition: transform 180ms ease, background 180ms ease;
 	}
 
-	.button-light:hover {
-		background: #f5d515;
+	.contact-whatsapp:hover {
+		transform: translateY(-3px);
+		background: #ffe452;
 	}
 
-	.contact-note {
-		margin: 22px 0 0;
-		color: rgba(248, 248, 248, 0.9);
+	.contact-whatsapp-icon {
+		display: block;
+		width: 27px;
+		height: 27px;
+		flex: 0 0 auto;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.5;
+	}
+
+	.contact-whatsapp-copy {
+		display: grid;
+		flex: 1;
+		gap: 5px;
+		font-size: 12px;
+		font-weight: 650;
+	}
+
+	.contact-whatsapp-copy strong {
+		font-size: 16px;
+		font-weight: 800;
+		letter-spacing: 0.015em;
+	}
+
+	.contact-social-block > p {
+		margin: 0 0 12px;
+		color: rgba(248, 248, 248, 0.82);
 		font-size: 11px;
+	}
+
+	.contact-socials {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.contact-socials a {
+		display: inline-flex;
+		min-height: 40px;
+		align-items: center;
+		gap: 9px;
+		padding: 0 13px;
+		border: 1px solid rgba(248, 248, 248, 0.34);
+		border-radius: 3px;
+		color: var(--white);
+		font-size: 11px;
+		font-weight: 650;
+		text-decoration: none;
+		transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+	}
+
+	.contact-socials a:hover {
+		border-color: var(--white);
+		color: var(--navy);
+		background: var(--white);
+	}
+
+	.contact-socials svg {
+		display: block;
+		width: 16px;
+		height: 16px;
+		flex: 0 0 auto;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.35;
+	}
+
+	.contact-socials a:nth-child(2) svg {
+		fill: currentColor;
+		stroke: none;
 	}
 
 	.contact-decoration {
@@ -1200,6 +1318,15 @@ const description =
 		.site-footer {
 			flex-wrap: wrap;
 			row-gap: 14px;
+		}
+
+		.contact-panel {
+			grid-template-columns: 1fr;
+			gap: 30px;
+		}
+
+		.contact-options {
+			width: min(100%, 460px);
 		}
 
 		.site-header .brand-logo {
