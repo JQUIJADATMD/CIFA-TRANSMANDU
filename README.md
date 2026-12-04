@@ -1,6 +1,6 @@
 # CIFA Transmandu
 
-Landing page en español para una escuela de aviación, construido con Astro y TypeScript. El sitio prioriza HTML estático, carga ligera, accesibilidad y SEO; GSAP anima la ruta de vuelo al desplazarse por la página.
+Landing page en español para un centro de instrucción aeronáutica, construido con Astro y TypeScript. El sitio prioriza HTML estático, carga ligera, accesibilidad y SEO; GSAP anima la ruta de vuelo al desplazarse por la página.
 
 ## Requisitos
 
