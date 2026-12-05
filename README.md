@@ -36,19 +36,31 @@ La animación de scroll se desactiva cuando el visitante tiene activada la prefe
 
 ## CSS y renderizado inicial
 
-Astro inserta los estilos del sitio directamente en el HTML de producción para evitar una solicitud de CSS que bloquee el primer renderizado. Al ser una página estática de una sola ruta, esto prioriza el LCP sobre la caché independiente de la hoja de estilos.
+Astro inserta los estilos del sitio directamente en el HTML de producción para evitar una solicitud de CSS que bloquee el primer renderizado. GSAP controla las animaciones de revelado y las rutas de vuelo; estas se desactivan cuando el visitante prefiere movimiento reducido.
 
 ## Compresión HTTP en Plesk
 
-`public/.htaccess` activa gzip para HTML, CSS, JavaScript, JSON, XML y SVG cuando Apache y los módulos `mod_deflate`, `mod_filter` y `mod_headers` están habilitados. Astro copia este archivo al directorio `dist` al compilar.
+`public/.htaccess` activa gzip para HTML, CSS, JavaScript, JSON, XML y SVG cuando Apache y los módulos `mod_deflate`, `mod_filter` y `mod_headers` están habilitados. También establece un año de caché inmutable para recursos versionados de Astro y exige revalidación para HTML y `robots.txt`. Astro copia este archivo al directorio `dist` al compilar.
 
-Si Nginx sirve los archivos estáticos directamente, Apache no procesa `.htaccess`. En Plesk, abre **Sitios web y dominios → Apache y nginx → Directivas adicionales de nginx** y añade:
+Si Nginx sirve los archivos estáticos directamente, Apache no procesa `.htaccess`. En Plesk, abre **Sitios web y dominios → Apache y nginx → Directivas adicionales de nginx**. Añade estas reglas junto a las de compresión:
 
 ```nginx
 gzip on;
 gzip_vary on;
 gzip_min_length 1024;
 gzip_types text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml;
+
+location ~* ^/_astro/ {
+    add_header Cache-Control "public, max-age=31536000, immutable";
+}
+
+location = / {
+    add_header Cache-Control "no-cache, must-revalidate";
+}
+
+location ~* \.(?:html|txt)$ {
+    add_header Cache-Control "no-cache, must-revalidate";
+}
 ```
 
-Guarda los cambios y vuelve a publicar el contenido de `dist` si es necesario. La compresión se aplica al servir las respuestas; no cambia los archivos generados por Astro.
+Si Plesk ya tiene bloques `location` para estos archivos o para `/`, integra los encabezados en los bloques existentes en vez de duplicarlos. Guarda los cambios y vuelve a publicar el contenido de `dist` si es necesario. La compresión y el caché los aplica el servidor al entregar los archivos.

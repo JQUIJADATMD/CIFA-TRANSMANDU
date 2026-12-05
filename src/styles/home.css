@@ -18,6 +18,11 @@
 	transform: translateY(-100%);
 }
 
+.site-header.is-hidden:focus-within {
+	transform: translateY(0);
+	transition: none;
+}
+
 .brand {
 	display: inline-flex;
 	align-items: center;

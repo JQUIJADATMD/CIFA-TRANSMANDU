@@ -6,4 +6,12 @@
 
 <IfModule mod_headers.c>
 	Header merge Vary Accept-Encoding
+
+	<FilesMatch "\.[A-Za-z0-9_-]{8,}\.(css|js|mjs|png|jpe?g|gif|webp|avif|svg|eot|otf|ttf|woff2?)$">
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</FilesMatch>
+
+	<FilesMatch "\.(html|txt)$">
+		Header set Cache-Control "no-cache, must-revalidate"
+	</FilesMatch>
 </IfModule>
