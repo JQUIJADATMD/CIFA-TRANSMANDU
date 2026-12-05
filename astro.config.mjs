@@ -10,5 +10,8 @@ if (existsSync('.env')) {
 const site = process.env.SITE_URL;
 
 export default defineConfig({
+	build: {
+		inlineStylesheets: 'always',
+	},
 	...(site ? { site, integrations: [sitemap()] } : {}),
 });
