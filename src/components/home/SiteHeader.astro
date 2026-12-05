@@ -4,7 +4,7 @@ import logoImage from "../../assets/Logo CIFA.png";
 ---
 
 <header class="site-header">
-	<a class="brand" href="#inicio" aria-label="CIFA Transmandu C.A., Centro de Instrucción Aeronáutica CCIA número 79, inicio">
+	<a class="brand" href="/" aria-label="CIFA Transmandu C.A., Centro de Instrucción Aeronáutica CCIA número 79, inicio">
 		<Image
 			src={logoImage}
 			alt="CIFA Transmandu C.A."
@@ -22,10 +22,15 @@ import logoImage from "../../assets/Logo CIFA.png";
 		</span>
 	</a>
 	<nav aria-label="Navegación principal">
-		<a href="#formacion">Formación</a>
-		<a href="#mision-vision">Misión y visión</a>
-		<a href="#recorrido">Tu recorrido</a>
-		<a class="nav-cta" href="#contacto">
+			<a href="/roles/">Formación</a>
+			<a href="/institucion/">Institución</a>
+			<a href="/contacto/">Contacto</a>
+			<a
+				class="nav-cta"
+				href="https://api.whatsapp.com/send/?phone=584249280881&amp;text&amp;type=phone_number&amp;app_absent=0"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
 			Hablemos
 			<svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16">
 				<path d="M4 12 12 4M5 4h7v7" />

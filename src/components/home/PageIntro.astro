@@ -1,0 +1,60 @@
+---
+import { Picture } from "astro:assets";
+import cloudsImage from "../../assets/clouds1.png";
+
+interface Props {
+	kicker: string;
+	title: string;
+	description: string;
+	nextSectionId?: string;
+	variant?: "institution" | "roles" | "contact";
+}
+
+const { kicker, title, description, nextSectionId, variant = "contact" } = Astro.props;
+---
+
+<section class:list={["page-intro", `page-intro-${variant}`]} aria-labelledby="page-title">
+	{variant === "roles" && (
+		<div class="page-intro-cloud-layer" aria-hidden="true">
+			<Picture
+				src={cloudsImage}
+				alt=""
+				class="page-intro-clouds"
+				formats={["webp"]}
+				widths={[480, 640, 960, 1280, 1600, 1920]}
+				sizes="100vw"
+				quality={76}
+				loading="eager"
+				fetchpriority="low"
+			/>
+		</div>
+	)}
+	{variant === "roles" && (
+		<div class="page-intro-route" aria-hidden="true">
+			<svg viewBox="0 0 480 120" preserveAspectRatio="none">
+				<path d="M8 96 C130 12 350 12 472 96" />
+				<circle cx="8" cy="96" r="5" />
+				<circle cx="472" cy="96" r="5" />
+			</svg>
+		</div>
+	)}
+	{variant === "contact" && (
+		<div class="page-intro-contact-graphic" aria-hidden="true">
+			<span></span>
+		</div>
+	)}
+	<div class="page-intro-inner section-wrap">
+		<p class="section-kicker reveal">{kicker}</p>
+		<h1 class="reveal" id="page-title">{title}</h1>
+		<p class="page-intro-description reveal">{description}</p>
+	</div>
+	{nextSectionId && (
+		<a
+			class="scroll-cue page-intro-scroll-cue"
+			href={`#${nextSectionId}`}
+			aria-label="Bajar a la siguiente sección"
+		>
+			<span aria-hidden="true"></span>
+		</a>
+	)}
+</section>

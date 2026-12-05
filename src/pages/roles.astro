@@ -1,0 +1,24 @@
+---
+import FlightDispatcherSection from "../components/home/FlightDispatcherSection.astro";
+import PageIntro from "../components/home/PageIntro.astro";
+import SiteLayout from "../components/home/SiteLayout.astro";
+import TmaSection from "../components/home/TmaSection.astro";
+
+const title = "Formación aeronáutica: TMA y Despachador de Vuelo | CIFA Transmandu";
+const description =
+	"Conoce las áreas de formación aeronáutica que imparte CIFA Transmandu: Técnico en Mantenimiento Aeronáutico (TMA) y Despachador de Vuelo.";
+---
+
+<SiteLayout title={title} description={description}>
+	<main class="roles-page" id="inicio" tabindex="-1">
+		<PageIntro
+			variant="roles"
+			kicker="ÁREAS DE FORMACIÓN"
+			title="TMA y Despachador de Vuelo"
+			description="Conoce las dos áreas aeronáuticas que imparte CIFA Transmandu: Técnico en Mantenimiento Aeronáutico (TMA) y Despachador de Vuelo."
+			nextSectionId="tma"
+		/>
+		<TmaSection />
+		<FlightDispatcherSection />
+	</main>
+</SiteLayout>

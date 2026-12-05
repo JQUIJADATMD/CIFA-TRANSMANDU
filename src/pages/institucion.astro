@@ -1,0 +1,22 @@
+---
+import MissionVisionSection from "../components/home/MissionVisionSection.astro";
+import PageIntro from "../components/home/PageIntro.astro";
+import SiteLayout from "../components/home/SiteLayout.astro";
+
+const title = "Nuestra institución | CIFA Transmandu C.A.";
+const description =
+	"Conoce la misión y visión de CIFA Transmandu C.A., Centro de Instrucción Aeronáutica CCIA N°79.";
+---
+
+<SiteLayout title={title} description={description}>
+	<main class="institution-page" id="inicio" tabindex="-1">
+		<PageIntro
+			variant="institution"
+			kicker="QUIÉNES SOMOS"
+			title="La institución detrás de tu formación."
+			description="Conoce el propósito y la visión que orientan a CIFA Transmandu."
+			nextSectionId="mision-vision"
+		/>
+		<MissionVisionSection />
+	</main>
+</SiteLayout>

@@ -1,29 +1,16 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteHeader from "../components/home/SiteHeader.astro";
 import HeroSection from "../components/home/HeroSection.astro";
-import IntroSection from "../components/home/IntroSection.astro";
-import MissionVisionSection from "../components/home/MissionVisionSection.astro";
-import JourneySection from "../components/home/JourneySection.astro";
-import ContactSection from "../components/home/ContactSection.astro";
-import SiteFooter from "../components/home/SiteFooter.astro";
-import "../styles/home.css";
+import HomeOverviewSection from "../components/home/HomeOverviewSection.astro";
+import SiteLayout from "../components/home/SiteLayout.astro";
 
 const title = "CIFA Transmandu C.A. | Centro de Instrucción Aeronáutica";
 const description =
-	"CIFA Transmandu C.A., Centro de Instrucción Aeronáutica CCIA N°79. Explora opciones de formación aeronáutica e inicia tu camino en la aviación.";
+	"Conoce CIFA Transmandu, explora sus áreas de formación aeronáutica y encuentra cómo dar el primer paso hacia tu futuro en la aviación.";
 ---
 
-<BaseLayout title={title} description={description}>
-	<SiteHeader />
-	<main id="inicio" tabindex="-1">
+<SiteLayout title={title} description={description}>
+	<main class="home-page" id="inicio" tabindex="-1">
 		<HeroSection />
-		<IntroSection />
-		<MissionVisionSection />
-		<JourneySection />
-		<ContactSection />
+		<HomeOverviewSection />
 	</main>
-	<SiteFooter />
-</BaseLayout>
-
-<script src="../scripts/home.ts"></script>
+</SiteLayout>

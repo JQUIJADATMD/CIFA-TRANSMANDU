@@ -1,0 +1,23 @@
+---
+import ContactSection from "../components/home/ContactSection.astro";
+import JourneySection from "../components/home/JourneySection.astro";
+import PageIntro from "../components/home/PageIntro.astro";
+import SiteLayout from "../components/home/SiteLayout.astro";
+
+const title = "Contacto | CIFA Transmandu C.A.";
+const description =
+	"Conoce cómo empezar tu recorrido y contacta al equipo de CIFA Transmandu C.A.";
+---
+
+<SiteLayout title={title} description={description}>
+	<main class="contact-page" id="inicio" tabindex="-1">
+		<PageIntro
+			kicker="TU PRÓXIMO PASO"
+			title="De la curiosidad a tu próximo horizonte."
+			description="Una ruta sencilla para resolver tus dudas y empezar una conversación."
+			nextSectionId="recorrido"
+		/>
+		<JourneySection />
+		<ContactSection />
+	</main>
+</SiteLayout>
