@@ -14,14 +14,13 @@ npm install
 npm run dev
 ```
 
-## SEO y contacto
+## SEO y contenido
 
 Antes de publicar:
 
 1. Copia `.env.example` a `.env`.
 2. Define `SITE_URL` con el dominio canónico real, por ejemplo `https://www.midominio.com`. Al estar configurado, Astro genera las URLs canónicas, el sitemap y la referencia al sitemap en `robots.txt`.
-3. Define `PUBLIC_CONTACT_EMAIL` con el correo oficial de admisiones para activar el enlace de contacto.
-4. Revisa y reemplaza el contenido de presentación con los programas, ubicación, credenciales y datos oficiales de la escuela.
+3. Revisa y reemplaza el contenido de presentación con los programas, ubicación, credenciales y datos oficiales de la escuela.
 
 No se emite un sitemap ni una URL canónica hasta configurar el dominio real. `robots.txt` permite el rastreo y añade la URL del sitemap cuando el dominio está definido.
 

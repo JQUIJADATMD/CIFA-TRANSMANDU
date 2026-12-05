@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import logoImage from "../../assets/Logo CIFA.png";
+---
+
+<header class="site-header">
+	<a class="brand" href="#inicio" aria-label="CIFA Transmandu C.A., Centro de Instrucción Aeronáutica CCIA número 79, inicio">
+		<Image
+			src={logoImage}
+			alt="CIFA Transmandu C.A."
+			width={240}
+			format="webp"
+			quality={90}
+			loading="eager"
+			class="brand-logo"
+		/>
+		<span class="brand-copy">
+			<span class="brand-institution">Centro de Instrucción Aeronáutica</span>
+			<span class="brand-name">CIFA TRANSMANDU C.A. · CCIA N°79</span>
+		</span>
+	</a>
+	<nav aria-label="Navegación principal">
+		<a href="#formacion">Formación</a>
+		<a href="#mision-vision">Misión y visión</a>
+		<a href="#recorrido">Tu recorrido</a>
+		<a class="nav-cta" href="#contacto">
+			Hablemos
+			<svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+				<path d="M4 12 12 4M5 4h7v7" />
+			</svg>
+		</a>
+	</nav>
+</header>

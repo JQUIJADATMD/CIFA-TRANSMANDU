@@ -1,0 +1,45 @@
+---
+import airplaneImage from "../../assets/airplane.svg";
+---
+
+<section class="journey" id="recorrido" aria-labelledby="journey-title">
+	<div class="journey-heading section-wrap">
+		<div class="section-kicker reveal"><span>02</span> EL VIAJE EMPIEZA AQUÍ</div>
+		<h2 class="reveal" id="journey-title">Todo gran vuelo<br />comienza en <em>tierra.</em></h2>
+		<p class="journey-intro reveal">
+			Tu camino es personal. Estos son tres pasos sencillos para empezar a darle forma.
+		</p>
+	</div>
+	<div class="journey-track" aria-hidden="true">
+		<svg class="route-svg" viewBox="0 0 1000 680" preserveAspectRatio="none">
+			<path class="route-underlay" d="M168 28 C680 64 799 155 500 222 S225 346 500 408 781 580 829 650" />
+			<path id="flight-path" class="route-line" d="M168 28 C680 64 799 155 500 222 S225 346 500 408 781 580 829 650" />
+		</svg>
+		<div id="flight-plane" class="flight-plane">
+			<img src={airplaneImage.src} alt="" width="30" height="30" />
+		</div>
+	</div>
+	<div class="journey-steps section-wrap">
+		<article class="journey-step step-one reveal">
+			<span class="step-index">01 <span>DESCUBRE</span></span>
+			<div>
+				<h3>Haz las preguntas correctas.</h3>
+				<p>Conoce el mundo de la aviación y las alternativas disponibles para empezar.</p>
+			</div>
+		</article>
+		<article class="journey-step step-two reveal">
+			<span class="step-index">02 <span>ORIENTA</span></span>
+			<div>
+				<h3>Encuentra tu rumbo.</h3>
+				<p>Explora qué área y programa se alinea mejor con tus objetivos.</p>
+			</div>
+		</article>
+		<article class="journey-step step-three reveal">
+			<span class="step-index">03 <span>DESPEGA</span></span>
+			<div>
+				<h3>Da el primer paso.</h3>
+				<p>Conversa con el equipo y empieza a planear tu próxima etapa.</p>
+			</div>
+		</article>
+	</div>
+</section>

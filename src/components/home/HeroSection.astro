@@ -1,0 +1,56 @@
+---
+import { Picture } from "astro:assets";
+import skyImage from "../../assets/Sky1.jpg";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+	<Picture
+		src={skyImage}
+		alt=""
+		class="hero-background"
+		width={1920}
+		formats={["webp"]}
+		widths={[640, 960, 1280, 1920]}
+		sizes="100vw"
+		quality={82}
+		loading="eager"
+		fetchpriority="high"
+	/>
+	<div class="hero-copy">
+		<p class="eyebrow"><span class="eyebrow-dot"></span> TU PRÓXIMO HORIZONTE</p>
+		<h1 id="hero-title">El cielo no es el límite.<br /><em>Es el comienzo.</em></h1>
+		<p class="hero-tagline">¡Formación Aeronáutica a tu Alcance!</p>
+		<p class="hero-description">
+			Una vocación extraordinaria merece una formación a la altura. Empieza a descubrir tu camino en la aviación.
+		</p>
+		<div class="hero-actions">
+			<a class="button button-dark" href="#formacion">
+				Explora tu futuro
+				<svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+					<path d="M4 12 12 4M5 4h7v7" />
+				</svg>
+			</a>
+			<a class="text-link" href="#recorrido">
+				Conoce el recorrido
+				<svg class="arrow-icon arrow-down" aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+					<path d="M8 3v10m-5-5 5 5 5-5" />
+				</svg>
+			</a>
+		</div>
+		<div class="hero-note">
+			<span class="note-rule"></span>
+			<p>Donde la vocación toma vuelo.</p>
+		</div>
+	</div>
+
+	<div class="hero-flight" aria-hidden="true">
+		<svg class="hero-flight-line" viewBox="0 0 600 420" preserveAspectRatio="none" fill="none" aria-hidden="true">
+			<path id="hero-flight-path" d="M44 331C132 313 141 202 250 210c89 6 83 105 170 73 47-17 74-82 122-155" />
+			<circle cx="44" cy="331" r="5" />
+			<circle cx="542" cy="128" r="5" />
+		</svg>
+	</div>
+	<a class="scroll-cue" href="#formacion" aria-label="Desplazarse para descubrir más">
+		<span></span> DESPLÁZATE
+	</a>
+</section>
